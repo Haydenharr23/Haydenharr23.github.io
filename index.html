@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <!-- Falling Feathers © 2025-2026 Hayden Harris. All rights reserved. Unauthorized copying or reuse of its code or art is prohibited. -->
+    <meta name="copyright" content="© 2025-2026 Hayden Harris. All rights reserved." />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>Falling Feathers</title>
+  <meta name="apple-mobile-web-app-title" content="Falling Feathers">
+  <meta name="application-name" content="Falling Feathers">
+  <script type="module" crossorigin src="./assets/index-BeAQp5_g.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/Points-DkfQgu-g.js">
+  <link rel="modulepreload" crossorigin href="./assets/index-B77DN6VU.js">
+  <link rel="stylesheet" crossorigin href="./assets/index-SV9bYThP.css">
+</head>
+<body>
+  <div id="game"></div>
+  <!-- the loading bar, up the moment the page opens (ui/Loading.js fills it, then fades it out) -->
+  <div id="splash">
+    <div id="splash-card">
+      <div id="splash-title">Falling Feathers</div>
+      <div id="splash-track"><div id="splash-bar"></div></div>
+      <div id="splash-help"></div>
+    </div>
+  </div>
+  <script>
+    // If start-up ever fails, say so on the loading screen (with the error) instead of sitting on it forever.
+    (function () {
+      var errors = [];
+      function show(waited) {
+        var help = document.getElementById("splash-help");
+        if (!help || !document.getElementById("splash")) return; // (the game is up)
+        help.innerHTML = (errors.length ? "Something went wrong while loading." : "Still loading…")
+          + '<button id="splash-retry" type="button">↻ Tap to try again</button>'
+          + (errors.length ? '<div id="splash-error"></div>' : "");
+        if (errors.length) document.getElementById("splash-error").textContent = errors.slice(0, 3).join("\n");
+        document.getElementById("splash-retry").onclick = function () { location.reload(); };
+        help.style.display = "block";
+      }
+      function note(msg) { errors.push(String(msg).slice(0, 300)); show(); }
+      window.addEventListener("error", function (e) { note((e.message || "Error") + (e.filename ? " (" + e.filename.split("/").pop() + ":" + e.lineno + ")" : "")); });
+      window.addEventListener("unhandledrejection", function (e) { note((e.reason && (e.reason.stack || e.reason.message)) || e.reason || "Promise error"); });
+      setTimeout(function () { show(true); }, 20000);
+    })();
+  </script>
+</body>
+</html>
